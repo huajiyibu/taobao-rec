@@ -1,0 +1,27 @@
+# ---- 数据文件 (核心) ----
+*.parquet
+*.csv
+data/raw/
+data/processed/
+
+# ---- Python 缓存 ----
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# ---- 虚拟环境 ----
+.venv/
+venv/
+env/
+
+# ---- IDE / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# ---- 实验输出 / 日志 ----
+experiments/
+logs/
+*.log
