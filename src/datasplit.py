@@ -21,6 +21,6 @@ test  = df[df["timestamp"] >= VAL_END]
 
 print("train:", len(train), " val:", len(val), " test:", len(test))
 
-train.to_csv(r"datas\train.csv", index=False)
-val.to_csv(r"datas\val.csv",     index=False)
-test.to_csv(r"datas\test.csv",   index=False)
+train.to_parquet(r"datas\train.parquet", index=False)
+val.to_parquet(r"datas\val.parquet",     index=False)
+test.to_parquet(r"datas\test.parquet",   index=False)
