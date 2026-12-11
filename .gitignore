@@ -1,8 +1,7 @@
 # ---- 数据文件 (核心) ----
 *.parquet
 *.csv
-data/raw/
-data/processed/
+data/
 
 # ---- Python 缓存 ----
 __pycache__/
@@ -25,3 +24,4 @@ Thumbs.db
 experiments/
 logs/
 *.log
+
