@@ -141,13 +141,16 @@ for start in range(0, len(eval_users), BATCH_USERS):
                 cand_idx, cand_val = cand_idx[m], cand_val[m]
 
             if cand_idx.size:
-                # 历史 item 至多 len(hist) 个 => 取 TOP_N+len(hist) 个候选即可保证正确
+                # 历史 item 至多 len(hist) 个 => 取 TOP_N+len(hist) 个最高分候选，
+                # 去掉历史后至少还剩 TOP_N 个，所以这些候选里必定包含真正的 top-50。
+                # 注意 argpartition 只保证"选出最大的 k 个"、不保证有序，
+                # 必须再按分数降序排一次，否则取前 50 会漏掉分数更高的非历史 item。
                 k = min(cand_idx.size, TOP_N + len(hist_set))
                 if cand_idx.size > k:
                     sel = np.argpartition(cand_val, -k)[-k:]
-                    cand_idx = cand_idx[sel]
-
-                for j in cand_idx.tolist():
+                    cand_idx, cand_val = cand_idx[sel], cand_val[sel]
+                order = np.argsort(-cand_val, kind="stable")
+                for j in cand_idx[order].tolist():
                     if j in hist_set:
                         continue
                     preds.append(j)
